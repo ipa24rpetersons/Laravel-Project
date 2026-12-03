@@ -10,10 +10,16 @@
 
     @auth
         <p>Sveiki, {{ Auth::user()->first_name }}</p>
+
+        <form   action="/logout" method="post">
+            @csrf
+            <button type="sumbit">Atteikties</button>
+        </form>
     @endauth
 
     @guest
-        <p>Sveiki, viesi!</p>
+        <p>Sveiks, viesi!</p>
+        <a href="/login">Pierakstīties</a>
     @endguest
 </body>
 </html>
